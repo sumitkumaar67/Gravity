@@ -35,16 +35,15 @@ export const requireAuth = async (req, res, next) => {
   
 };
 
-export const requireAdmin = async (req,res)=>{
-    if(req.user.role != "admin"){
-      return res.status(401).json({
-        success:false,
-        message:"Only to permitted to Admin",
-      });
-    }
-    next();
-}
-;
+export const requireAdmin = (req, res, next) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Only permitted to Admin",
+    });
+  }
+  next();
+};
 export const requireApprovedMentorOrAdmin = (req, res, next) => {
   const isAdmin = req.user.role === "admin";
 
