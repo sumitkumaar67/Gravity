@@ -13,8 +13,16 @@ import ConnectionRequest from "../models/connectionRequest.js";
 
 export const addExam = async (req, res) => {
   const { name, description, order } = req.body;
+  const trimmedName = name?.trim();
 
-  const examExists = await Exam.exists({ name });
+  if (!trimmedName) {
+    return res.status(400).json({
+      success: false,
+      message: "Exam name is required",
+    });
+  }
+
+  const examExists = await Exam.exists({ name: trimmedName });
 
   if (examExists) {
     return res.status(409).json({
@@ -24,7 +32,7 @@ export const addExam = async (req, res) => {
   }
 
   const exam = await Exam.create({
-    name,
+    name: trimmedName,
     description,
     order,
   });

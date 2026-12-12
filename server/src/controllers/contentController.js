@@ -2,6 +2,7 @@ import Chapter from "../models/chapter.js";
 import Exam from "../models/Exam.js";
 import Subject from "../models/subject.js";
 import Resource from "../models/resource.js"
+import mongoose from "mongoose";
 import { trackRecentChapter } from "./recentController.js";
 export const showExamCards = async (req,res)=>{
 const exams = (await Exam.find({}))
@@ -37,9 +38,9 @@ export const showSubjects = async (req,res)=>{
         });
     };
     
-const subjects = (await Subject.find({exam:id})).toSorted({
-    order:1,
-    createdAt:1,
+const subjects = await Subject.find({ exam: id }).sort({
+    order: 1,
+    createdAt: 1,
 });
     res.status(200).json({
         success:true,
