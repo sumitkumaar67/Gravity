@@ -13,7 +13,15 @@ export const requireAuth = async (req, res, next) => {
       });
     }
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    let payload;
+    try {
+      payload = jwt.verify(token, process.env.JWT_SECRET);
+    } catch {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired token",
+      });
+    }
     const user = await User.findById(payload.sub);
 
     if (!user) {
@@ -22,7 +30,7 @@ export const requireAuth = async (req, res, next) => {
         message: "Authentication required",
       });
     }
-
+//For blocking student
     if(user.role === "student" && user.isApproved===false){
       return res.status(400).json({
         success:false,
@@ -35,20 +43,15 @@ export const requireAuth = async (req, res, next) => {
   
 };
 
-export const requireAdmin = async (req,res)=>{
-    if(req.user.role != "admin"){
-      return res.status(401).json({
-        success:false,
-        message:"Only to permitted to Admin",
-      });
-    }
-    next();
-
-}
-;
-
-
-
+export const requireAdmin = (req, res, next) => {
+  if (req.user.role !== "admin") {
+    return res.status(403).json({
+      success: false,
+      message: "Only permitted to Admin",
+    });
+  }
+  next();
+};
 export const requireApprovedMentorOrAdmin = (req, res, next) => {
   const isAdmin = req.user.role === "admin";
 
