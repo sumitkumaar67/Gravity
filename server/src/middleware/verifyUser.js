@@ -13,7 +13,15 @@ export const requireAuth = async (req, res, next) => {
       });
     }
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    let payload;
+    try {
+      payload = jwt.verify(token, process.env.JWT_SECRET);
+    } catch {
+      return res.status(401).json({
+        success: false,
+        message: "Invalid or expired token",
+      });
+    }
     const user = await User.findById(payload.sub);
 
     if (!user) {
