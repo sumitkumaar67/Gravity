@@ -11,7 +11,7 @@ function AdminLayout() {
   }
 
   return (
-    <main className="admin-layout">
+    <div className="admin-layout">
       <aside className="admin-sidebar">
         <div>
           <h2>Admin Panel</h2>
@@ -33,7 +33,7 @@ function AdminLayout() {
       <section className="admin-main">
         <Outlet />
       </section>
-    </main>
+    </div>
   );
 }
 

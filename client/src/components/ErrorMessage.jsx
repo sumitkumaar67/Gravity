@@ -4,7 +4,10 @@ function ErrorMessage({ message }) {
   }
 
   return (
-    <p className="error-message" role="alert">
+    <p
+      className="my-2 rounded-btn border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700"
+      role="alert"
+    >
       {message}
     </p>
   );
