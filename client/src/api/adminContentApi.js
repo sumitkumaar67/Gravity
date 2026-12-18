@@ -15,6 +15,9 @@ export const getSubjects = (examId) =>
 export const getChapters = (subjectId) =>
   getData(api.get(`/subject/${subjectId}/chapters`));
 
+export const getChapter = (chapterId) =>
+  getData(api.get(`/chapter/${chapterId}`));
+
 export const getResources = (chapterId) =>
   getData(api.get(`/chapters/${chapterId}/resources`));
 
