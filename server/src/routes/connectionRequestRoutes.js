@@ -4,7 +4,7 @@ import { requireApprovedMentorOrAdmin, requireAuth } from "../middleware/verifyU
 import { acceptsRequest, declineRequest } from "../controllers/connectionController.js";
 const router = express.Router();
 
-router.put("requests/accept/:id",requireAuth, requireApprovedMentorOrAdmin, wrapAsync(acceptsRequest));
-router.put("requests/decline/:id",requireAuth, requireApprovedMentorOrAdmin, wrapAsync(declineRequest));
+router.put("/requests/accept/:id",requireAuth, requireApprovedMentorOrAdmin, wrapAsync(acceptsRequest));
+router.put("/requests/decline/:id",requireAuth, requireApprovedMentorOrAdmin, wrapAsync(declineRequest));
 
 export default router;
