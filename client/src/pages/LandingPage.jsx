@@ -12,10 +12,10 @@ function LandingPage() {
         <div className="mx-auto flex max-w-4xl flex-col items-center px-4 py-14 text-center md:py-20">
           <div className="flex items-center gap-3">
             <span className="flex h-12 w-12 items-center justify-center rounded-card bg-primary text-lg font-bold text-white">
-              NP
+              ED
             </span>
             <h1 className="text-3xl font-bold text-slate-900 md:text-5xl">
-              NepPrep
+              EDLOCITY
             </h1>
           </div>
 
