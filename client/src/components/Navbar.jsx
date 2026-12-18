@@ -20,7 +20,7 @@ function Navbar() {
     if (user.role === "student") {
       return [
         { to: "/", label: "Home" },
-        { to: "/exam", label: "Exam" },
+        { to: "/exams", label: "Exam" },
         { to: "/library/items", label: "Library" },
         { to: "/allMentors", label: "Connect mentor" },
         { to: "/getMyProfile", label: "Profile" },
