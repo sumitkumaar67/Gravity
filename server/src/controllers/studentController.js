@@ -1,7 +1,7 @@
-import mongoose from "mongoose";
 import Mentor from "../models/mentorProfile.js";
 import Connection from "../models/connectionRequest.js";
-import studentProfile from "../models/studentProfile.js";
+import StudentProfile from "../models/studentProfile.js";
+import { deleteCloudinaryImage } from "../utilis/imageHelper.js";
 
 //For connnected mentors only
 export const getMyConnectedMentors = async (req, res) => {
@@ -65,11 +65,11 @@ export const getMyConnectedMentors = async (req, res) => {
 
 // get student profile
 export const getMyProfile = async (req, res) => {
-  const Profile = await studentProfile.findOne({
+  const profile = await StudentProfile.findOne({
     user: req.user._id,
-  }).populate("user", "name email");
+  }).populate("user", "name email exam");
 
-  if (!Profile) {
+  if (!profile) {
     return res.status(404).json({
       success: false,
       message: "Profile not found",
@@ -78,27 +78,32 @@ export const getMyProfile = async (req, res) => {
 
   return res.status(200).json({
     success: true,
-    data: Profile,
+    data: profile,
     message: "Profile fetched successfully",
   });
 };
 
-//Update option 
+// Update or create student profile
 export const updateMyProfile = async (req, res) => {
-  const {bio,college,whatsapp} = req.body;
-  const existingProfile = await MentorProfile.findOne({
+  if (req.user.role !== "student") {
+    if (req.file?.publicId) {
+      await deleteCloudinaryImage(req.file.publicId);
+    }
+    return res.status(403).json({
+      success: false,
+      message: "Only students can update a student profile",
+    });
+  }
+
+  const { bio, college, whatsapp } = req.body;
+  const existingProfile = await StudentProfile.findOne({
     user: req.user._id,
   });
 
   const updateData = {
     bio,
     college,
-    subjects,
-    achievement,
     whatsapp,
-    contactEmail,
-    instaHandle,
-    linkedin,
   };
 
   if (req.file) {
@@ -109,19 +114,14 @@ export const updateMyProfile = async (req, res) => {
     };
   }
 
-  let mentorProfile;
+  let updatedProfile;
 
   try {
-    mentorProfile = await MentorProfile.findOneAndUpdate(
-      {
-        user: req.user._id,
-      },
+    updatedProfile = await StudentProfile.findOneAndUpdate(
+      { user: req.user._id },
       {
         $set: updateData,
-
-        $setOnInsert: {
-          user: req.user._id,
-        },
+        $setOnInsert: { user: req.user._id },
       },
       {
         new: true,
@@ -144,26 +144,14 @@ export const updateMyProfile = async (req, res) => {
 
   return res.status(200).json({
     success: true,
-    data: mentorProfile,
-    message: "Mentor profile saved successfully",
+    data: updatedProfile,
+    message: "Student profile saved successfully",
   });
 };
 
-// Show all the mentors with whom you can connect
+// Show all approved mentors (no contact details exposed)
 export const getMentorList = async (req, res) => {
-  // Find mentors the student already sent a request to or connected with
-  const existingConnections = await Connection.find({
-    student: req.user._id,
-  });
-
-  const excludedMentorIds = [];
-  for (const conn of existingConnections) {
-    excludedMentorIds.push(conn.mentor);
-  }
-
-  const profiles = await Mentor.find({
-    user: { $nin: excludedMentorIds },
-  })
+  const profiles = await Mentor.find({})
     .populate({
       path: "user",
       match: {
@@ -174,13 +162,73 @@ export const getMentorList = async (req, res) => {
     })
     .select("bio college achievement photo user");
 
-  const filteredProfiles = profiles.filter(
-    (profile) => profile.user !== null
-  );
+  const availableMentors = profiles.filter((profile) => profile.user !== null);
 
   return res.status(200).json({
     success: true,
-    data: filteredProfiles,
+    data: availableMentors,
     message: "Available mentors fetched successfully",
+  });
+};
+
+// Show all connection requests sent by the student (contact details only when accepted)
+export const getMyConnections = async (req, res) => {
+  const connections = await Connection.find({
+    student: req.user._id,
+  })
+    .populate("mentor", "name exam")
+    .sort({ createdAt: -1 });
+
+  const results = [];
+
+  for (const conn of connections) {
+    if (!conn.mentor) continue;
+
+    const profile = await Mentor.findOne({ user: conn.mentor._id });
+
+    const mentorData = {
+      _id: conn.mentor._id,
+      name: conn.mentor.name,
+      exam: conn.mentor.exam,
+      bio: profile ? profile.bio : "",
+      achievement: profile ? profile.achievement : "",
+      college: profile ? profile.college : "",
+      photo: profile ? profile.photo : null,
+    };
+
+    if (conn.status === "accepted" && profile) {
+      if (profile.whatsapp?.visibility === "connected" && profile.whatsapp.number) {
+        mentorData.whatsapp = profile.whatsapp.number;
+      }
+      if (
+        profile.contactEmail?.visibility === "connected" &&
+        profile.contactEmail.email
+      ) {
+        mentorData.contactEmail = profile.contactEmail.email;
+      }
+      if (
+        profile.instaHandle?.visibility === "connected" &&
+        profile.instaHandle.handle
+      ) {
+        mentorData.instaHandle = profile.instaHandle.handle;
+      }
+      if (profile.linkedin?.visibility === "connected" && profile.linkedin.url) {
+        mentorData.linkedin = profile.linkedin.url;
+      }
+    }
+
+    results.push({
+      _id: conn._id,
+      status: conn.status,
+      message: conn.message,
+      createdAt: conn.createdAt,
+      mentor: mentorData,
+    });
+  }
+
+  return res.status(200).json({
+    success: true,
+    message: "Connections fetched successfully",
+    data: results,
   });
 };

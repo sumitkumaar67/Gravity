@@ -22,8 +22,8 @@ function Navbar() {
         { to: "/", label: "Home" },
         { to: "/exams", label: "Exam" },
         { to: "/library", label: "Library" },
-        { to: "/allMentors", label: "Connect mentor" },
-        { to: "/getMyProfile", label: "Profile" },
+        { to: "/mentors", label: "Connect mentor" },
+        { to: "/profile", label: "Profile" },
       ];
     }
 
