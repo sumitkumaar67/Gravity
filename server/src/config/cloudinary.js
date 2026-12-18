@@ -10,7 +10,7 @@ const storage = {
   _handleFile(req, file, callback) {
     const uploadStream = cloudinary.uploader.upload_stream(
       {
-        folder: "nepprep/notices",
+        folder: "edlocity/notices",
         resource_type: "image",
         allowed_formats: ["jpg", "jpeg", "png", "webp", "avif"],
       },
