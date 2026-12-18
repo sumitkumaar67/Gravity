@@ -43,13 +43,18 @@ export const fetchLibraryItems = async (req, res) => {
   }
 
   if (search && search.trim()) {
-    const safeSearch = escapeRegex(search.trim());
+    const words = search.trim().split(/\s+/).filter(Boolean);
 
-    filter.$or = [
-      { title: { $regex: safeSearch, $options: "i" } },
-      { description: { $regex: safeSearch, $options: "i" } },
-      { tags: { $regex: safeSearch, $options: "i" } },
-    ];
+    filter.$and = words.map((word) => {
+      const safeWord = escapeRegex(word);
+      return {
+        $or: [
+          { title: { $regex: safeWord, $options: "i" } },
+          { description: { $regex: safeWord, $options: "i" } },
+          { tags: { $regex: safeWord, $options: "i" } },
+        ],
+      };
+    });
   }
 
   let sortOption = {
@@ -89,5 +94,20 @@ export const fetchLibraryItems = async (req, res) => {
       hasNextPage: page * limit < total,
     },
     message: "Library items fetched successfully",
+  });
+};
+
+export const fetchLibraryTags = async (req, res) => {
+  const tags = await LibraryItem.aggregate([
+    { $unwind: "$tags" },
+    { $group: { _id: "$tags", count: { $sum: 1 } } },
+    { $project: { _id: 0, tag: "$_id", count: 1 } },
+    { $sort: { count: -1, tag: 1 } },
+  ]);
+
+  return res.status(200).json({
+    success: true,
+    data: tags,
+    message: "Library tags fetched successfully",
   });
 };

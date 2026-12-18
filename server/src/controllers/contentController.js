@@ -4,12 +4,11 @@ import Subject from "../models/subject.js";
 import Resource from "../models/resource.js"
 import mongoose from "mongoose";
 import { trackRecentChapter } from "./recentController.js";
-export const showExamCards = async (req,res)=>{
-const exams = (await Exam.find({}))
-// .sort({
-//     order:1,
-//     createdAt:1,
-// });
+export const showExamCards = async (req, res) => {
+  const exams = await Exam.find({}).sort({
+    order: 1,
+    createdAt: 1,
+  });
 
 return res.status(200).json({
     success:true,
