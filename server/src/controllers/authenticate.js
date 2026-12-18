@@ -16,6 +16,7 @@ const publicUser = (user) => ({
   name: user.name,
   email: user.email,
   role: user.role,
+  exam: user.exam,
   isApproved: user.isApproved,
 });
 
@@ -66,10 +67,10 @@ export const loginUser = async (req, res) => {
 };
 
 export const me = (req, res) => {
-  const { _id, name, email, role, isApproved } = req.user;
+  const { _id, name, email, role, exam, isApproved } = req.user;
 
   res.json({
     success: true,
-    user: { id: _id, name, email, role, isApproved },
+    user: { id: _id, name, email, role, exam, isApproved },
   });
 };

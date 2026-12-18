@@ -16,7 +16,7 @@ function shortenText(text, maxLength = 120) {
   return `${text.slice(0, maxLength)}...`;
 }
 
-function NoticeBox() {
+function NoticeBox({ compact = false }) {
   const [selectedNotice, setSelectedNotice] = useState(null);
 
   const {
@@ -30,9 +30,20 @@ function NoticeBox() {
   });
 
   return (
-    <section id="notices" className="mx-auto max-w-6xl px-4 py-10">
-      <div className="mb-6">
-        <h2 className="text-2xl font-bold text-slate-900">Latest Notices</h2>
+    <section
+      id="notices"
+      className={compact ? "" : "mx-auto max-w-6xl px-4 py-10"}
+    >
+      <div className={compact ? "mb-4" : "mb-6"}>
+        <h2
+          className={
+            compact
+              ? "text-xl font-bold text-slate-900"
+              : "text-2xl font-bold text-slate-900"
+          }
+        >
+          Latest Notices
+        </h2>
         <p className="mt-1 text-sm text-slate-600">
           Stay updated with exam announcements and important updates.
         </p>
@@ -52,7 +63,13 @@ function NoticeBox() {
           message="New announcements will appear here."
         />
       ) : (
-        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <div
+          className={
+            compact
+              ? "flex flex-col gap-3"
+              : "grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+          }
+        >
           {notices.map((notice) => (
             <button
               key={notice._id}

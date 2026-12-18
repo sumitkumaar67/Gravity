@@ -20,9 +20,9 @@ function Navbar() {
     if (user.role === "student") {
       return [
         { to: "/", label: "Home" },
-        { to: "/exams", label: "Exam" },
+        { to: "/exam", label: "Exam" },
         { to: "/library/items", label: "Library" },
-        { to: "/mentors", label: "Connect mentor" },
+        { to: "/allMentors", label: "Connect mentor" },
         { to: "/getMyProfile", label: "Profile" },
       ];
     }
@@ -125,9 +125,9 @@ function Navbar() {
           className="flex items-center gap-2 text-lg font-bold text-slate-900"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-btn bg-primary text-sm font-bold text-white">
-            NP
+            ED
           </span>
-          <span>NepPrep</span>
+          <span>EDLOCITY</span>
         </Link>
 
         {/* Desktop links */}
