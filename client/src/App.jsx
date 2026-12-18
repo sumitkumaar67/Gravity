@@ -11,6 +11,7 @@ import ExamsPage from "./pages/ExamsPage.jsx";
 import ExamPage from "./pages/ExamPage.jsx";
 import SubjectPage from "./pages/SubjectPage.jsx";
 import ChapterPage from "./pages/ChapterPage.jsx";
+import LibraryPage from "./pages/LibraryPage.jsx";
 import MentorPage from "./pages/MentorPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminLayout from "./pages/admin/AdminLayout.jsx";
@@ -40,6 +41,7 @@ function App() {
           <Route path="/exams/:examId" element={<ExamPage />} />
           <Route path="/subjects/:subjectId" element={<SubjectPage />} />
           <Route path="/chapters/:chapterId" element={<ChapterPage />} />
+          <Route path="/library" element={<LibraryPage />} />
         </Route>
 
         <Route element={<ProtectedRoute allowedRoles={["mentor"]} />}>

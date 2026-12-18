@@ -21,7 +21,7 @@ function Navbar() {
       return [
         { to: "/", label: "Home" },
         { to: "/exams", label: "Exam" },
-        { to: "/library/items", label: "Library" },
+        { to: "/library", label: "Library" },
         { to: "/allMentors", label: "Connect mentor" },
         { to: "/getMyProfile", label: "Profile" },
       ];
@@ -29,13 +29,15 @@ function Navbar() {
 
     if (user.role === "mentor") {
       return [
-        // { to: "/mentor", label: "Dashboard" },
-        // { to: "/library", label: "Library" },
+        { to: "/mentor", label: "Dashboard" },
+        { to: "/exams", label: "Exam" },
+        { to: "/library", label: "Library" },
       ];
     }
 
     return [
       { to: "/admin/content", label: "Admin Panel" },
+      { to: "/library", label: "Library" },
     ];
   }
 
