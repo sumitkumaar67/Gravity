@@ -12,6 +12,9 @@ import ExamPage from "./pages/ExamPage.jsx";
 import SubjectPage from "./pages/SubjectPage.jsx";
 import ChapterPage from "./pages/ChapterPage.jsx";
 import LibraryPage from "./pages/LibraryPage.jsx";
+import StudentProfilePage from "./pages/StudentProfilePage.jsx";
+import MentorsPage from "./pages/MentorsPage.jsx";
+import ConnectionsPage from "./pages/ConnectionsPage.jsx";
 import MentorPage from "./pages/MentorPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminLayout from "./pages/admin/AdminLayout.jsx";
@@ -30,6 +33,9 @@ function App() {
 
         <Route element={<ProtectedRoute allowedRoles={["student"]} />}>
           <Route path="/home" element={<StudentHomePage />} />
+          <Route path="/profile" element={<StudentProfilePage />} />
+          <Route path="/mentors" element={<MentorsPage />} />
+          <Route path="/connections" element={<ConnectionsPage />} />
         </Route>
 
         <Route
