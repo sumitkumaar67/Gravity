@@ -39,7 +39,7 @@ router.delete("/resources/:id", requireAuth, validateParams(objectIdSchema), wra
 // notice and library items
 
 router.post("/notice/addNotice", requireAuth, requireApprovedMentorOrAdmin, uploadNoticeImage, validateBody(noticeSchema), wrapAsync(addNotice));
-router.put("/notice/updateNotice/:id", requireAuth, requireApprovedMentorOrAdmin, validateBody(noticeSchema), validateParams(objectIdSchema), wrapAsync(updateNotice));
+router.put("/notice/updateNotice/:id", requireAuth, requireApprovedMentorOrAdmin, uploadNoticeImage, validateBody(noticeSchema), validateParams(objectIdSchema), wrapAsync(updateNotice));
 router.delete("/notice/deleteNotice/:id", requireAuth, requireApprovedMentorOrAdmin, validateParams(objectIdSchema), wrapAsync(deleteNotice));
 
 router.post("/library/addItem", requireAuth, requireApprovedMentorOrAdmin, validateBody(libraryItemSchema), wrapAsync(addLibraryItem));

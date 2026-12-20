@@ -6,6 +6,7 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import HelpPage from "./pages/HelpPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import PrivacyPage from "./pages/PrivacyPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 import StudentHomePage from "./pages/StudentHomePage.jsx";
 import ExamsPage from "./pages/ExamsPage.jsx";
 import ExamPage from "./pages/ExamPage.jsx";
@@ -19,6 +20,9 @@ import MentorPage from "./pages/MentorPage.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import AdminLayout from "./pages/admin/AdminLayout.jsx";
 import ContentManagerPage from "./pages/admin/ContentManagerPage.jsx";
+import AdminNoticesPage from "./pages/admin/AdminNoticesPage.jsx";
+import AdminLibraryPage from "./pages/admin/AdminLibraryPage.jsx";
+import AdminMentorsPage from "./pages/admin/AdminMentorsPage.jsx";
 
 function App() {
   return (
@@ -58,8 +62,13 @@ function App() {
           <Route path="/admin" element={<AdminLayout />}>
             <Route index element={<Navigate to="content" replace />} />
             <Route path="content" element={<ContentManagerPage />} />
+            <Route path="notices" element={<AdminNoticesPage />} />
+            <Route path="library" element={<AdminLibraryPage />} />
+            <Route path="mentors" element={<AdminMentorsPage />} />
           </Route>
         </Route>
+
+        <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
   );

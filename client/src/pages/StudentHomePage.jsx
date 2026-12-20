@@ -1,7 +1,6 @@
 import { Link } from "react-router-dom";
-import { useQuery } from "@tanstack/react-query";
-import { useAuth } from "../context/AuthContext";
-import { getRecentChapters } from "../api/recentApi";
+import { useAuth } from "../hooks/useAuth";
+import { useRecentChapters } from "../hooks/useRecentChapters";
 import Loader from "../components/Loader";
 import ErrorMessage from "../components/ErrorMessage";
 import EmptyState from "../components/EmptyState";
@@ -48,10 +47,7 @@ function StudentHomePage() {
     isError,
     error,
     refetch,
-  } = useQuery({
-    queryKey: ["recentChapters"],
-    queryFn: () => getRecentChapters(5),
-  });
+  } = useRecentChapters(5);
 
   const latestChapter = recentChapters[0] || null;
   const firstName = user?.name?.trim().split(/\s+/)[0] || "there";

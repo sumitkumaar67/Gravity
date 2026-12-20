@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import {
   createChapter,
   createExam,
@@ -9,15 +9,15 @@ import {
   deleteExam,
   deleteResource,
   deleteSubject,
-  getChapters,
-  getExams,
-  getResources,
-  getSubjects,
   updateChapter,
   updateExam,
   updateResource,
   updateSubject,
 } from "../../api/adminContentApi";
+import { useChapters } from "../../hooks/useChapters";
+import { useExams } from "../../hooks/useExams";
+import { useResources } from "../../hooks/useResources";
+import { useSubjects } from "../../hooks/useSubjects";
 import ConfirmDialog from "../../components/ConfirmDialog";
 import ContentFormModal from "../../components/ContentFormModal";
 import ContentList from "../../components/ContentList";
@@ -109,28 +109,10 @@ function ContentManagerPage() {
   const [formState, setFormState] = useState(null);
   const [deleteState, setDeleteState] = useState(null);
 
-  const examsQuery = useQuery({
-    queryKey: ["exams"],
-    queryFn: getExams,
-  });
-
-  const subjectsQuery = useQuery({
-    queryKey: ["subjects", selectedExamId],
-    queryFn: () => getSubjects(selectedExamId),
-    enabled: Boolean(selectedExamId),
-  });
-
-  const chaptersQuery = useQuery({
-    queryKey: ["chapters", selectedSubjectId],
-    queryFn: () => getChapters(selectedSubjectId),
-    enabled: Boolean(selectedSubjectId),
-  });
-
-  const resourcesQuery = useQuery({
-    queryKey: ["resources", selectedChapterId],
-    queryFn: () => getResources(selectedChapterId),
-    enabled: Boolean(selectedChapterId),
-  });
+  const examsQuery = useExams();
+  const subjectsQuery = useSubjects(selectedExamId);
+  const chaptersQuery = useChapters(selectedSubjectId);
+  const resourcesQuery = useResources(selectedChapterId);
 
   const exams = examsQuery.data ?? [];
   const subjects = subjectsQuery.data ?? [];
@@ -294,6 +276,7 @@ function ContentManagerPage() {
       },
       onEdit: (exam) => openEditForm("exam", exam),
       onDelete: (exam) => openDeleteDialog("exam", exam),
+      onRetry: () => examsQuery.refetch(),
     };
   } else if (!selectedSubjectId) {
     currentListProps = {
@@ -316,6 +299,7 @@ function ContentManagerPage() {
       },
       onEdit: (subject) => openEditForm("subject", subject),
       onDelete: (subject) => openDeleteDialog("subject", subject),
+      onRetry: () => subjectsQuery.refetch(),
     };
   } else if (!selectedChapterId) {
     currentListProps = {
@@ -337,6 +321,7 @@ function ContentManagerPage() {
       },
       onEdit: (chapter) => openEditForm("chapter", chapter),
       onDelete: (chapter) => openDeleteDialog("chapter", chapter),
+      onRetry: () => chaptersQuery.refetch(),
     };
   } else {
     currentListProps = {
@@ -358,6 +343,7 @@ function ContentManagerPage() {
       onAdd: () => openCreateForm("resource"),
       onEdit: (resource) => openEditForm("resource", resource),
       onDelete: (resource) => openDeleteDialog("resource", resource),
+      onRetry: () => resourcesQuery.refetch(),
     };
   }
 

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../hooks/useAuth";
 import { saveMyProfile } from "../api/studentMentorApi";
 import { useMyProfile } from "../hooks/useMyProfile";
 import ErrorMessage from "../components/ErrorMessage";

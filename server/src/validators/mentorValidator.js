@@ -38,3 +38,23 @@ export const mentorProfileSchema = Joi.object({
   }).optional(),
 });
 
+export const parseMentorProfileFormData = (req, res, next) => {
+  if (!req.body) return next();
+
+  const nestedFields = ["whatsapp", "contactEmail", "instaHandle", "linkedin"];
+  for (const field of nestedFields) {
+    if (typeof req.body[field] === "string") {
+      try {
+        req.body[field] = JSON.parse(req.body[field]);
+      } catch {
+        return res.status(400).json({
+          success: false,
+          message: `Invalid ${field} format`,
+        });
+      }
+    }
+  }
+
+  next();
+};
+
