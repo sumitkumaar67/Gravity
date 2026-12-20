@@ -1,5 +1,5 @@
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../hooks/useAuth";
 
 function AdminLayout() {
   const { user, logout } = useAuth();
@@ -20,9 +20,9 @@ function AdminLayout() {
 
         <nav className="admin-nav">
           <NavLink to="/admin/content">Content</NavLink>
-          <span>Notices — coming later</span>
-          <span>Library — coming later</span>
-          <span>Mentors — coming later</span>
+          <NavLink to="/admin/notices">Notices</NavLink>
+          <NavLink to="/admin/library">Library</NavLink>
+          <NavLink to="/admin/mentors">Mentors</NavLink>
         </nav>
 
         <button type="button" onClick={handleLogout}>

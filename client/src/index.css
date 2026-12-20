@@ -33,14 +33,22 @@
     display: flex;
     flex-direction: column;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
-/* Existing 9.3 Admin panel styles */
+/* Admin panel styles */
 .admin-layout {
   display: flex;
   flex: 1;
   text-align: left;
-  min-height: 100svh;
 }
 
 .admin-sidebar {
@@ -102,6 +110,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 16px;
 }
 
@@ -118,6 +128,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
   gap: 16px;
   padding: 12px 14px;
   border: 1px solid var(--border);
@@ -217,19 +228,19 @@
 }
 
 .error-message {
-  color: #dc2626;
+  color: #b91c1c;
   font-size: 14px;
   margin: 8px 0;
 }
 
 .success-message {
-  color: #16a34a;
+  color: #15803d;
   font-size: 14px;
   margin: 8px 0 14px;
 }
 
 .danger-btn {
-  color: #dc2626;
+  color: #b91c1c;
 }
 
 @media (max-width: 768px) {
@@ -241,5 +252,9 @@
     width: auto;
     border-right: none;
     border-bottom: 1px solid var(--border);
+  }
+
+  .admin-main {
+    padding: 16px;
   }
 }

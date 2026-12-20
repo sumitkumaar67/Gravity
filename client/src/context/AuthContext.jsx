@@ -1,9 +1,10 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import api from "../api/axios";
-
-const AuthContext = createContext(null);
+import { AuthContext } from "./authContext";
 
 export function AuthProvider({ children }) {
+  const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
@@ -21,6 +22,7 @@ export function AuthProvider({ children }) {
         setUser(response.data.user);
       } catch {
         localStorage.removeItem("token");
+        queryClient.clear();
         setUser(null);
       } finally {
         setIsLoading(false);
@@ -28,11 +30,12 @@ export function AuthProvider({ children }) {
     }
 
     restoreSession();
-  }, []);
+  }, [queryClient]);
 
   async function login(credentials) {
     const response = await api.post("/auth/login", credentials);
 
+    queryClient.clear();
     localStorage.setItem("token", response.data.token);
     setUser(response.data.user);
 
@@ -46,6 +49,7 @@ export function AuthProvider({ children }) {
 
   function logout() {
     localStorage.removeItem("token");
+    queryClient.clear();
     setUser(null);
   }
 
@@ -56,15 +60,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-
-export function useAuth() {
-  const context = useContext(AuthContext);
-
-  if (!context) {
-    throw new Error("useAuth must be used inside AuthProvider");
-  }
-
-  return context;
 }

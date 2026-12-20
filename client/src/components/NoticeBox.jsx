@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { useQuery } from "@tanstack/react-query";
-import { getNotices } from "../api/noticeApi";
+import { useNotices } from "../hooks/useNotices";
 import Loader from "./Loader";
 import ErrorMessage from "./ErrorMessage";
 import EmptyState from "./EmptyState";
@@ -24,10 +23,8 @@ function NoticeBox({ compact = false }) {
     isPending,
     isError,
     error,
-  } = useQuery({
-    queryKey: ["publicNotices"],
-    queryFn: () => getNotices(5),
-  });
+    refetch,
+  } = useNotices(5);
 
   return (
     <section
@@ -52,11 +49,20 @@ function NoticeBox({ compact = false }) {
       {isPending ? (
         <Loader label="Loading notices..." />
       ) : isError ? (
-        <ErrorMessage
-          message={
-            error.response?.data?.message || "Unable to load notices right now."
-          }
-        />
+        <div className="rounded-card border border-red-200 bg-surface p-4">
+          <ErrorMessage
+            message={
+              error.response?.data?.message || "Unable to load notices right now."
+            }
+          />
+          <button
+            type="button"
+            onClick={() => refetch()}
+            className="mt-2 rounded-btn border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-primary hover:text-primary"
+          >
+            Retry
+          </button>
+        </div>
       ) : notices.length === 0 ? (
         <EmptyState
           title="No notices yet"
