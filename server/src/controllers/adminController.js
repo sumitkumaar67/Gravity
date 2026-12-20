@@ -660,6 +660,13 @@ export const updateNotice = async (req, res) => {
     });
   }
 
+  if (req.user.role !== "admin" && !notice.createdBy.equals(req.user._id)) {
+    return res.status(403).json({
+      success: false,
+      message: "You are not allowed to edit this Notice",
+    });
+  }
+
   const updateData = {
     title,
     message,
@@ -701,6 +708,14 @@ export const deleteNotice = async (req, res) => {
   };
 
   let notice = await Notice.findById(id);
+
+  if (!notice) {
+    return res.status(404).json({
+      success: false,
+      message: "Notice not found",
+    });
+  }
+
   if (req.user.role !== "admin" && !notice.createdBy.equals(req.user._id)) {
     return res.status(403).json({
       success: false,
@@ -708,16 +723,9 @@ export const deleteNotice = async (req, res) => {
     });
   }
 
-  const deletedNotice = await Notice.findByIdAndDelete(id);
+  await Notice.findByIdAndDelete(id);
 
-  if (!deletedNotice) {
-    return res.status(404).json({
-      success: false,
-      message: "Notice not found",
-    });
-  }
-
-  await deleteCloudinaryImage(deletedNotice.image?.publicId);
+  await deleteCloudinaryImage(notice.image?.publicId);
 
   return res.status(200).json({
     success: true,
@@ -766,7 +774,7 @@ export const updateLibraryItem = async (req, res) => {
     });
   }
 
-  if (!canManageLibraryItem(libraryItem, req.user)) {
+  if (!canManage(libraryItem, req.user)) {
     return res.status(403).json({
       success: false,
       message: "You are not allowed to edit this library item",
@@ -879,10 +887,17 @@ export const removeMentor = async (req, res) => {
   if (!mentor || mentor.role !== "mentor") {
     return res.status(404).json({ success: false, message: "Mentor not found" });
   }
+
+  const profile = await MentorProfile.findOneAndDelete({ user: id });
+  if (profile?.photo?.publicId) {
+    await deleteCloudinaryImage(profile.photo.publicId);
+  }
+  await ConnectionRequest.deleteMany({ mentor: id });
   await User.findByIdAndDelete(id);
-  return res.status(201).json({
+
+  return res.status(200).json({
     success: true,
-    message: "Mentor request deleted successfully",
+    message: "Mentor removed successfully",
   });
 };
 

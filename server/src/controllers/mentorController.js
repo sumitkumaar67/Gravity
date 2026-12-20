@@ -26,7 +26,6 @@ export const updateMyProfile = async (req, res) => {
   const {
     bio,
     college,
-    subjects,
     achievement,
     whatsapp,
     contactEmail,
@@ -41,7 +40,6 @@ export const updateMyProfile = async (req, res) => {
   const updateData = {
     bio,
     college,
-    subjects,
     achievement,
     whatsapp,
     contactEmail,
@@ -102,7 +100,7 @@ export const updateMyProfile = async (req, res) => {
 
 export const showMyRequests = async (req, res) => {
 
-  const requests = await Connection.find({ mentor: req.user._id , status:{$in: ["pending","accepted"]} })
+  const requests = await Connection.find({ mentor: req.user._id })
     .populate("student", "name email exam")
     .sort({ createdAt: -1 });
 
