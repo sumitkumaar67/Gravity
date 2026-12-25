@@ -1,1 +1,1 @@
-Hey I am sumit, founder of EDLOCITY
+Hey I am sumit, founder of Gravity
