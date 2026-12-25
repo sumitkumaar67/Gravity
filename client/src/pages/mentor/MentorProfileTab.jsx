@@ -22,6 +22,8 @@ const EMPTY_FORM = {
   instaVisibility: "hidden",
   linkedinUrl: "",
   linkedinVisibility: "hidden",
+  facebookUrl: "",
+  facebookVisibility: "hidden",
 };
 
 function MentorProfileTab() {
@@ -52,6 +54,8 @@ function MentorProfileTab() {
         instaVisibility: profile.instaHandle?.visibility || "hidden",
         linkedinUrl: profile.linkedin?.url || "",
         linkedinVisibility: profile.linkedin?.visibility || "hidden",
+        facebookUrl: profile.facebook?.url || "",
+        facebookVisibility: profile.facebook?.visibility || "hidden",
       });
     }
   }
@@ -155,6 +159,13 @@ function MentorProfileTab() {
       JSON.stringify({
         url: formValues.linkedinUrl.trim(),
         visibility: formValues.linkedinVisibility,
+      })
+    );
+    formData.append(
+      "facebook",
+      JSON.stringify({
+        url: formValues.facebookUrl.trim(),
+        visibility: formValues.facebookVisibility,
       })
     );
 
@@ -371,6 +382,32 @@ function MentorProfileTab() {
             <select
               name="linkedinVisibility"
               value={formValues.linkedinVisibility}
+              onChange={handleChange}
+              className="mt-1 w-full rounded-btn border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900"
+            >
+              <option value="hidden">Hidden</option>
+              <option value="connected">Connected students</option>
+            </select>
+          </label>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-3">
+          <label className="block text-sm font-medium text-slate-800 sm:col-span-2">
+            Facebook URL (HTTPS)
+            <input
+              type="url"
+              name="facebookUrl"
+              value={formValues.facebookUrl}
+              onChange={handleChange}
+              placeholder="https://facebook.com/username"
+              className="mt-1 w-full rounded-btn border border-slate-300 px-3 py-2 text-sm text-slate-900"
+            />
+          </label>
+          <label className="block text-sm font-medium text-slate-800">
+            Visibility
+            <select
+              name="facebookVisibility"
+              value={formValues.facebookVisibility}
               onChange={handleChange}
               className="mt-1 w-full rounded-btn border border-slate-300 bg-surface px-3 py-2 text-sm text-slate-900"
             >

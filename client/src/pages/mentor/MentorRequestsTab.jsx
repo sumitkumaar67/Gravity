@@ -5,16 +5,12 @@ import {
   declineConnectionRequest,
 } from "../../api/mentorApi";
 import { useMentorRequests } from "../../hooks/useMentorRequests";
+import CardGrid from "../../components/CardGrid";
 import EmptyState from "../../components/EmptyState";
 import ErrorMessage from "../../components/ErrorMessage";
 import Loader from "../../components/Loader";
+import ProfileCard from "../../components/profileCard";
 import SuccessMessage from "../../components/SuccessMessage";
-
-const STATUS_BADGE = {
-  pending: "border-amber-200 bg-amber-50 text-amber-800",
-  accepted: "border-green-200 bg-green-50 text-green-800",
-  declined: "border-slate-200 bg-slate-100 text-slate-600",
-};
 
 function MentorRequestsTab() {
   const queryClient = useQueryClient();
@@ -31,6 +27,7 @@ function MentorRequestsTab() {
     mutationFn: acceptConnectionRequest,
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: ["mentorRequests"] });
+      queryClient.invalidateQueries({ queryKey: ["connections", "me"] });
       setSuccessMessage(response.message || "Request accepted.");
     },
   });
@@ -39,6 +36,7 @@ function MentorRequestsTab() {
     mutationFn: declineConnectionRequest,
     onSuccess: (response) => {
       queryClient.invalidateQueries({ queryKey: ["mentorRequests"] });
+      queryClient.invalidateQueries({ queryKey: ["connections", "me"] });
       setSuccessMessage(response.message || "Request declined.");
     },
   });
@@ -50,7 +48,7 @@ function MentorRequestsTab() {
       <div>
         <h2 className="text-xl font-bold text-slate-900">Incoming Requests</h2>
         <p className="mt-1 text-sm text-slate-600">
-          Review connection requests from students.
+          Review student details and accept or decline connection requests.
         </p>
       </div>
 
@@ -90,74 +88,58 @@ function MentorRequestsTab() {
           message="Connection requests sent by students will appear here."
         />
       ) : (
-        <div className="flex flex-col gap-4">
+        <CardGrid>
           {requests.map((req) => {
             const student = req.student || {};
 
             return (
-              <article
+              <ProfileCard
                 key={req._id}
-                className="rounded-card border border-slate-200 bg-surface p-5"
-              >
-                <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                  <div>
-                    <h3 className="text-lg font-semibold text-slate-900">
-                      {student.name}
-                    </h3>
-                    <p className="mt-1 text-sm text-slate-600">
-                      {student.exam && student.exam !== "None"
-                        ? `Exam: ${student.exam}`
-                        : "Exam: Not specified"}
-                      {student.whatsapp ? ` · WhatsApp: ${student.whatsapp}` : ""}
-                    </p>
-                  </div>
+                variant="student"
+                name={student.name}
+                photoUrl={student.photo?.url}
+                exam={student.exam}
+                college={student.college}
+                bio={student.bio}
+                message={req.message}
+                status={req.status}
+                contacts={{
+                  whatsapp: student.whatsapp,
+                  email: student.email,
+                }}
+                actions={
+                  req.status === "pending" ? (
+                    <div className="flex justify-center gap-2">
+                      <button
+                        type="button"
+                        disabled={isUpdating}
+                        onClick={() => {
+                          setSuccessMessage("");
+                          acceptMutation.mutate(req._id);
+                        }}
+                        className="flex-1 rounded-btn bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-60"
+                      >
+                        Accept
+                      </button>
 
-                  <span
-                    className={`self-start rounded-full border px-3 py-1 text-xs font-semibold capitalize sm:self-center ${
-                      STATUS_BADGE[req.status] || STATUS_BADGE.pending
-                    }`}
-                  >
-                    {req.status}
-                  </span>
-                </div>
-
-                {req.message && (
-                  <p className="mt-3 text-sm text-slate-700">
-                    &ldquo;{req.message}&rdquo;
-                  </p>
-                )}
-
-                {req.status === "pending" && (
-                  <div className="mt-4 flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      disabled={isUpdating}
-                      onClick={() => {
-                        setSuccessMessage("");
-                        acceptMutation.mutate(req._id);
-                      }}
-                      className="rounded-btn bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary-dark disabled:opacity-60"
-                    >
-                      Accept
-                    </button>
-
-                    <button
-                      type="button"
-                      disabled={isUpdating}
-                      onClick={() => {
-                        setSuccessMessage("");
-                        declineMutation.mutate(req._id);
-                      }}
-                      className="rounded-btn border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-red-300 hover:text-red-600 disabled:opacity-60"
-                    >
-                      Decline
-                    </button>
-                  </div>
-                )}
-              </article>
+                      <button
+                        type="button"
+                        disabled={isUpdating}
+                        onClick={() => {
+                          setSuccessMessage("");
+                          declineMutation.mutate(req._id);
+                        }}
+                        className="flex-1 rounded-btn border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-red-300 hover:text-red-600 disabled:opacity-60"
+                      >
+                        Decline
+                      </button>
+                    </div>
+                  ) : null
+                }
+              />
             );
           })}
-        </div>
+        </CardGrid>
       )}
     </div>
   );

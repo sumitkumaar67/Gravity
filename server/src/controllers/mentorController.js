@@ -31,6 +31,7 @@ export const updateMyProfile = async (req, res) => {
     contactEmail,
     instaHandle,
     linkedin,
+    facebook,
   } = req.body;
 
   const existingProfile = await MentorProfile.findOne({
@@ -45,6 +46,7 @@ export const updateMyProfile = async (req, res) => {
     contactEmail,
     instaHandle,
     linkedin,
+    facebook,
   };
 
   if (req.file) {

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import BrandLogo from "../components/BrandLogo";
 import ErrorMessage from "../components/ErrorMessage";
 
 function RegisterPage() {
@@ -44,10 +45,13 @@ function RegisterPage() {
 
   return (
     <section className="mx-auto max-w-md px-4 py-10">
-      <div className="rounded-card border border-slate-200 bg-surface p-6">
+      <div className="rounded-card border border-slate-200 bg-surface p-6 shadow-sm">
+        <div className="mb-5 flex justify-center">
+          <BrandLogo size="md" />
+        </div>
         <h1 className="text-2xl font-bold text-slate-900">Create account</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Join EDLOCITY as a student or mentor.
+          Join Gravity as a student or mentor.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-5 space-y-4">

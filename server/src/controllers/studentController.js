@@ -149,8 +149,7 @@ export const updateMyProfile = async (req, res) => {
   });
 };
 
-// Show all approved mentors (no contact details exposed)
-export const getMentorList = async (req, res) => {
+const fetchPublicMentorProfiles = async () => {
   const profiles = await Mentor.find({})
     .populate({
       path: "user",
@@ -162,7 +161,23 @@ export const getMentorList = async (req, res) => {
     })
     .select("bio college achievement photo user");
 
-  const availableMentors = profiles.filter((profile) => profile.user !== null);
+  return profiles.filter((profile) => profile.user !== null);
+};
+
+// Public list of approved mentors (no contact details exposed)
+export const getPublicMentorList = async (req, res) => {
+  const availableMentors = await fetchPublicMentorProfiles();
+
+  return res.status(200).json({
+    success: true,
+    data: availableMentors,
+    message: "Public mentors fetched successfully",
+  });
+};
+
+// Authenticated list of approved mentors (no contact details exposed)
+export const getMentorList = async (req, res) => {
+  const availableMentors = await fetchPublicMentorProfiles();
 
   return res.status(200).json({
     success: true,
@@ -214,6 +229,9 @@ export const getMyConnections = async (req, res) => {
       }
       if (profile.linkedin?.visibility === "connected" && profile.linkedin.url) {
         mentorData.linkedin = profile.linkedin.url;
+      }
+      if (profile.facebook?.visibility === "connected" && profile.facebook.url) {
+        mentorData.facebook = profile.facebook.url;
       }
     }
 

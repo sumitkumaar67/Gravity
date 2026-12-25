@@ -6,6 +6,7 @@ import {
   getMyConnectedMentors,
   getMyConnections,
   getMyProfile,
+  getPublicMentorList,
   updateMyProfile,
 } from "../controllers/studentController.js";
 import { uploadProfileImage } from "../utilis/imageHelper.js";
@@ -21,6 +22,7 @@ router.get("/getMyConnectedMentors", requireAuth, wrapAsync(getMyConnectedMentor
 router.get("/connections/me", requireAuth, wrapAsync(getMyConnections));
 router.post("/connections/mentor/:id", requireAuth, wrapAsync(sendConnectionRequest));
 router.put("/connnect/mentor/:id", requireAuth, wrapAsync(sendConnectionRequest));
+router.get("/public/mentors", wrapAsync(getPublicMentorList));
 router.get("/allMentors", requireAuth, wrapAsync(getMentorList));
 router.put(
   "/profile/me",
