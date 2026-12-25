@@ -100,6 +100,19 @@ const mentorProfileSchema = new Schema(
       },
     },
 
+    facebook: {
+      url: {
+        type: String,
+        trim: true,
+      },
+
+      visibility: {
+        type: String,
+        enum: ["connected", "hidden"],
+        default: "hidden",
+      },
+    },
+
     photo: {
       type: imageSchema,
       default: undefined,

@@ -36,12 +36,23 @@ export const mentorProfileSchema = Joi.object({
     url: Joi.string().trim().uri({ scheme: ["https"] }).allow(""),
     visibility: visibilitySchema,
   }).optional(),
+
+  facebook: Joi.object({
+    url: Joi.string().trim().uri({ scheme: ["https"] }).allow(""),
+    visibility: visibilitySchema,
+  }).optional(),
 });
 
 export const parseMentorProfileFormData = (req, res, next) => {
   if (!req.body) return next();
 
-  const nestedFields = ["whatsapp", "contactEmail", "instaHandle", "linkedin"];
+  const nestedFields = [
+    "whatsapp",
+    "contactEmail",
+    "instaHandle",
+    "linkedin",
+    "facebook",
+  ];
   for (const field of nestedFields) {
     if (typeof req.body[field] === "string") {
       try {
