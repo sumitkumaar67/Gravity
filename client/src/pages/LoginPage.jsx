@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
+import BrandLogo from "../components/BrandLogo";
 import ErrorMessage from "../components/ErrorMessage";
 import SuccessMessage from "../components/SuccessMessage";
 
@@ -39,10 +40,13 @@ function LoginPage() {
 
   return (
     <section className="mx-auto max-w-md px-4 py-10">
-      <div className="rounded-card border border-slate-200 bg-surface p-6">
+      <div className="rounded-card border border-slate-200 bg-surface p-6 shadow-sm">
+        <div className="mb-5 flex justify-center">
+          <BrandLogo size="md" />
+        </div>
         <h1 className="text-2xl font-bold text-slate-900">Log in</h1>
         <p className="mt-1 text-sm text-slate-600">
-          Welcome back to EDLOCITY.
+          Welcome back to Gravity.
         </p>
 
         <div className="mt-4">

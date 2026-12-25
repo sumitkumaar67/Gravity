@@ -6,6 +6,7 @@ import RegisterPage from "./pages/RegisterPage.jsx";
 import HelpPage from "./pages/HelpPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import PrivacyPage from "./pages/PrivacyPage.jsx";
+import NoticesPage from "./pages/NoticesPage.jsx";
 import NotFoundPage from "./pages/NotFoundPage.jsx";
 import StudentHomePage from "./pages/StudentHomePage.jsx";
 import ExamsPage from "./pages/ExamsPage.jsx";
@@ -29,6 +30,8 @@ function App() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<LandingPage />} />
+        <Route path="/mentors" element={<MentorsPage />} />
+        <Route path="/notices" element={<NoticesPage />} />
         <Route path="/login" element={<LoginPage />} />
         <Route path="/register" element={<RegisterPage />} />
         <Route path="/help" element={<HelpPage />} />
@@ -38,7 +41,6 @@ function App() {
         <Route element={<ProtectedRoute allowedRoles={["student"]} />}>
           <Route path="/home" element={<StudentHomePage />} />
           <Route path="/profile" element={<StudentProfilePage />} />
-          <Route path="/mentors" element={<MentorsPage />} />
           <Route path="/connections" element={<ConnectionsPage />} />
         </Route>
 

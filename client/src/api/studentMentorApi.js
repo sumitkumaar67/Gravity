@@ -17,6 +17,11 @@ export async function saveMyProfile(formData) {
   return response.data;
 }
 
+export async function getPublicMentors() {
+  const response = await api.get("/public/mentors");
+  return response.data.data;
+}
+
 export async function getMentors() {
   const response = await api.get("/allMentors");
   return response.data.data;
