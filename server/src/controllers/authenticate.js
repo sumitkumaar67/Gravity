@@ -32,11 +32,17 @@ export const registerUser = async (req, res) => {
 
   const newUser = await User.create({ name, email, password, role, exam });
 
-  return res.status(201).json({
+  const response = {
     success: true,
-    token: createToken(newUser),
     user: publicUser(newUser),
-  });
+  };
+
+  // Pending mentors must not receive a session until an admin approves them.
+  if (newUser.isApproved) {
+    response.token = createToken(newUser);
+  }
+
+  return res.status(201).json(response);
 };
 
 export const loginUser = async (req, res) => {
@@ -55,6 +61,14 @@ export const loginUser = async (req, res) => {
     return res.status(403).json({
       success: false,
       message: "Mentor account is awaiting approval",
+    });
+  }
+
+  if (foundUser.role === "student" && !foundUser.isApproved) {
+    return res.status(403).json({
+      success: false,
+      message:
+        "Sorry suspicious activity detected so we have currently kept your account in hold",
     });
   }
 
